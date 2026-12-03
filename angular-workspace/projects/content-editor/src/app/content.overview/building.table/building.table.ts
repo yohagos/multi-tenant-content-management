@@ -15,6 +15,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { Building, BuildingList, BuildingService } from 'shared-data-access';
 import { SnackbarService } from 'shared-ui';
@@ -38,8 +39,9 @@ import { SnackbarService } from 'shared-ui';
   standalone: true,
 })
 export class BuildingTable {
-  private readonly buildingService = inject(BuildingService);
+  private readonly buildingService = inject(BuildingService)
   private readonly snackBarService = inject(SnackbarService)
+  private router = inject(Router)
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -97,8 +99,9 @@ export class BuildingTable {
   }
 
   editBuilding(building: Building) {
-    console.log('edit building => ', JSON.stringify(building))
-    console.log('opening building edit')
+    this.router.navigate(['content-editor/building/edit'], {
+      state: {building},
+    })
   }
 
   deleteBuilding(building: Building) {

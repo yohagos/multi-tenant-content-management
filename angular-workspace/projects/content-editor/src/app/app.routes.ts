@@ -22,7 +22,7 @@ export const routes: Routes = [
     component: AddBuildings,
   },
   {
-    path: 'building/edit/:id',
+    path: 'building/edit',
     component: EditBuilding,
   },
   {
