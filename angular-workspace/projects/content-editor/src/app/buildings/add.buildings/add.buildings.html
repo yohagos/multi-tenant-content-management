@@ -27,15 +27,13 @@
           </mat-form-field>
           <mat-form-field>
             <mat-label>Status</mat-label>
-            <select
-              matNativeControl
-              formControlName="status">
+            <mat-select formControlName="status">
                 @for (status of buildingStatus(); track status) {
                   <option [value]="status">
                     {{status}}
                   </option>
                 }
-            </select>
+            </mat-select>
           </mat-form-field>
 
           <mat-checkbox formControlName="published">Publish</mat-checkbox>
