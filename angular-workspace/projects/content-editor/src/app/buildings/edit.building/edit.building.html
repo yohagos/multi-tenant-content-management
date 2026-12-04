@@ -1,24 +1,87 @@
 <mat-card>
+  <mat-card-header>
+    <button mat-flat-button class="edit-btn" (click)="setEditMode()">
+      @if (isReadOnly()) {
+        Start editing
+      } @else {
+        Stop editing
+      }
+    </button>
+  </mat-card-header>
   <mat-card-content>
     <mat-tab-group animationDuration="800ms">
-      <mat-tab>
-        Content 1
-        <form>
+      <mat-tab label="Content 1">
 
+        <form class="edit-forms" [formGroup]="firstForm">
+          <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Year Built</mat-label>
+            <input matInput formControlName="year_built">
+          </mat-form-field>
+          <div class="wrapper-fields">
+            <div class="left-section">
+              <mat-form-field>
+              <mat-label>Total Units</mat-label>
+              <input matInput formControlName="total_units">
+            </mat-form-field>
+            </div>
+            <div class="right-section">
+              <mat-form-field>
+              <mat-label>Total Floors</mat-label>
+              <input matInput formControlName="total_floors">
+            </mat-form-field>
+            </div>
+          </div>
+          <mat-form-field>
+            <mat-label>Description</mat-label>
+            <textarea matInput cols="16" rows="8" formControlName="description"></textarea>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (item of buildingStatus(); track item) {
+                <mat-option [value]="item">
+                  {{item}}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
         </form>
       </mat-tab>
 
-      <mat-tab>
-        content 2
-        <form>
-
-        </form>
-      </mat-tab>
-
-      <mat-tab>
-        Content 3
-        <form>
-
+      <mat-tab label="Content 2">
+        <form class="edit-forms" [formGroup]="secondForm">
+          <mat-form-field>
+            <mat-label>Street</mat-label>
+            <input matInput formControlName="street">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>House No.</mat-label>
+            <input matInput formControlName="house_number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Postal Code</mat-label>
+            <input matInput formControlName="postal_code">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="latitude">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude">
+          </mat-form-field>
         </form>
       </mat-tab>
   </mat-tab-group>
