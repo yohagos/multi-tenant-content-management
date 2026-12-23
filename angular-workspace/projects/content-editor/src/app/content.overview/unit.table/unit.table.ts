@@ -15,8 +15,10 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { UnitService, UnitList, Unit } from 'shared-data-access';
+import { SnackbarService } from 'shared-ui';
 
 @Component({
   selector: 'app-unit-table',
@@ -37,7 +39,8 @@ import { UnitService, UnitList, Unit } from 'shared-data-access';
   standalone: true,
 })
 export class UnitTable {
-  private readonly unitService = inject(UnitService);
+  private readonly unitService = inject(UnitService)
+  private readonly snackbarService = inject(SnackbarService)
 
   readonly units = signal<UnitList>({
     data: [],
@@ -45,6 +48,8 @@ export class UnitTable {
     limit: 20,
     offset: 0,
   });
+
+  private readonly router = inject(Router)
 
   readonly unitFilter = signal('');
 
@@ -98,10 +103,22 @@ export class UnitTable {
   }
 
   editUnit(unit: Unit) {
-    console.log('Edit Unit => ', JSON.stringify(unit))
+    this.router.navigate(['content-editor/unit/edit'], {
+      state: {unit},
+    })
   }
 
   deleteBuilding(unit: Unit) {
-    console.log('Delete Unit => ', JSON.stringify(unit))
+    // console.log('Delete Unit => ', JSON.stringify(unit))
+    if (unit !== null && unit.id !== undefined) {
+      this.unitService.delete(unit.id).subscribe({
+        next: () => {
+          this.loadUnits()
+        },
+        error: (err) => {
+          this.snackbarService.errorSnackBar("Internal error. Please try again.")
+        }
+      })
+    }
   }
 }
