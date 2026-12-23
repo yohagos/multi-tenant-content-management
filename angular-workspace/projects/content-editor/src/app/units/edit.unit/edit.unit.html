@@ -1,1 +1,111 @@
-<p>edit.unit works!</p>
+<mat-card>
+  <mat-card-header>
+    <button mat-flat-button class="edit-btn" (click)="setEditMode()">
+      @if (isReadOnly()) {
+        Start Editing
+      } @else {
+        Stop Editing
+      }
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <form class="edit-forms" [formGroup]="unitForm">
+      <mat-form-field>
+        <mat-label>Unit No.</mat-label>
+        <input matInput formControlName="unit_number"/>
+      </mat-form-field>
+
+      <div class="wrapper-fields">
+        <div class="left-section">
+          <mat-form-field>
+            <mat-label>Floor</mat-label>
+            <input matInput formControlName="floor"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Bedrooms</mat-label>
+            <input matInput formControlName="unit_number"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Total Area in Sqm</mat-label>
+            <input matInput formControlName="total_area_sqm"/>
+          </mat-form-field>
+          <mat-form-field>
+        <mat-label>Balcony Area in Sqm</mat-label>
+        <input matInput formControlName="balcony_area_sqm"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Cold Rent</mat-label>
+        <input matInput formControlName="cold_rent"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Deposit</mat-label>
+        <input matInput formControlName="deposit"/>
+      </mat-form-field>
+
+        </div>
+
+        <div class="right-section">
+          <mat-form-field>
+            <mat-label>Rooms</mat-label>
+            <input matInput formControlName="rooms"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Bathrooms</mat-label>
+            <input matInput formControlName="unit_number"/>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Living Area in Sqm</mat-label>
+            <input matInput formControlName="living_area_sqm"/>
+          </mat-form-field>
+          <mat-form-field>
+        <mat-label>Ceiling Height in M</mat-label>
+        <input matInput formControlName="ceiling_height_m"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Warm Rent</mat-label>
+        <input matInput formControlName="warm_rent"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Available From</mat-label>
+        <input matInput formControlName="available_from"/>
+      </mat-form-field>
+
+        </div>
+      </div>
+
+
+
+
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          @for (item of unitStatus(); track $index) {
+            <mat-option [value]="item">
+              {{item}}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Published</mat-label>
+        <input matInput formControlName="published"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title"/>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <textarea matInput cols="10" rows="8" formControlName="description"> </textarea>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+
+  @if (hasChanges()) {
+    <mat-card-actions>
+      <button mat-flat-button color="primary" (click)="updateUnit()">
+        Save changes
+      </button>
+    </mat-card-actions>
+  }
+</mat-card>

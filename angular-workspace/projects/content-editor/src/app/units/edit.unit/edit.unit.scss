@@ -1,0 +1,42 @@
+.edit-btn {
+  margin: auto;
+  margin-right: 0;
+}
+
+mat-card {
+  margin: 2em;
+}
+
+.edit-forms {
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: 3em;
+
+  mat-form-field,
+  .wrapper-fields {
+    width: 75%;
+    margin: auto;
+  }
+
+  .wrapper-fields {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .left-section,
+  .right-section {
+    flex: 1;
+    min-width: 0;
+
+    mat-form-field {
+      width: 100%;
+    }
+  }
+
+  textarea {
+    resize: none;
+  }
+}
