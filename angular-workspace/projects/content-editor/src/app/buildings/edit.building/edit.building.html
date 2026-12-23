@@ -37,7 +37,7 @@
           </div>
           <mat-form-field>
             <mat-label>Description</mat-label>
-            <textarea matInput cols="16" rows="8" formControlName="description"></textarea>
+            <textarea matInput cols="10" rows="8" formControlName="description"></textarea>
           </mat-form-field>
           <mat-form-field>
             <mat-label>Status</mat-label>
@@ -87,9 +87,13 @@
   </mat-tab-group>
   </mat-card-content>
 
-  <mat-card-actions>
-
-  </mat-card-actions>
+  @if (hasChanges()) {
+    <mat-card-actions>
+      <button mat-flat-button color="primary" (click)="updateBuilding()">
+        Save changes
+      </button>
+    </mat-card-actions>
+  }
 </mat-card>
 
 

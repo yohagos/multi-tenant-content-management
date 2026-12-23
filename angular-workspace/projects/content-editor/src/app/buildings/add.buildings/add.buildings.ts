@@ -73,7 +73,7 @@ export class AddBuildings {
     let building = this.transformData();
 
     this.buildingService.create(building).subscribe({
-      next: (data) => {
+      next: () => {
         this._snackBarService.successSnackBar('Saved new building successfully.');
       },
       error: (err) => {
@@ -112,6 +112,6 @@ export class AddBuildings {
   }
 
   backToOverview() {
-    this._router.navigate(['content-editor']);
+    this._router.navigate(['content-editor/overview']);
   }
 }
