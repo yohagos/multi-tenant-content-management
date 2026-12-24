@@ -7,11 +7,15 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 export class SnackbarService {
   private readonly _snackbar = inject(MatSnackBar)
 
-  successSnackBar(message: string) {
-    this._snackbar.open(message, 'Done.')
+  successSnackBar(message: string, duration?: number) {
+    this._snackbar.open(message, 'Done.', {
+      duration: duration || 100,
+    })
   }
 
-  errorSnackBar(message: string) {
-    this._snackbar.open(message, 'Err')
+  errorSnackBar(message: string, duration?: number) {
+    this._snackbar.open(message, 'Err', {
+      duration: duration || 100,
+    })
   }
 }
