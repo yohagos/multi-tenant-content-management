@@ -167,9 +167,12 @@ func (r *buildingRepository) Update(ctx context.Context, building *domain.Buildi
 	`
 
 	result, err := r.db.ExecContext(ctx, query,
-		building.ID, building.TenantID, building.Name, building.Slug, building.HouseNumber, building.PostalCode, building.City, building.Country,
-		building.Latitude, building.Longitude, building.YearBuilt, building.TotalFloors, building.TotalUnits,
-		building.Description, building.Status, building.Published, building.PublishedAt, building.CreatedAt, building.UpdatedAt,
+		building.ID, building.TenantID, building.Name, 
+		building.Slug, building.Street, building.HouseNumber, building.PostalCode, 
+		building.City, building.Country, building.Latitude, building.Longitude,
+		building.YearBuilt, building.TotalFloors, building.TotalUnits,
+		building.Description, building.Status, building.Published, 
+		building.PublishedAt, building.CreatedAt, building.UpdatedAt,
 	)
 
 	if err != nil {

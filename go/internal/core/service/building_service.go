@@ -7,24 +7,21 @@ import (
 
 	"github.com/yohagos/multi-content-management/internal/core/domain"
 	"github.com/yohagos/multi-content-management/internal/core/port"
-	"github.com/yohagos/multi-content-management/pkg/logger"
 )
 
 var (
 	ErrNameCityStreetMissing = errors.New("necessary information are missing")
-	ErrBuildingExists = errors.New("building already exists")
-	ErrBuildingNotFound = errors.New("building not found")
+	ErrBuildingExists        = errors.New("building already exists")
+	ErrBuildingNotFound      = errors.New("building not found")
 )
 
 type BuildingService struct {
 	buildingRepo port.BuildingRepository
-	logger *logger.Logger
 }
 
-func NewBuildingService(buildingRepo port.BuildingRepository, logger *logger.Logger) *BuildingService {
+func NewBuildingService(buildingRepo port.BuildingRepository) *BuildingService {
 	return &BuildingService{
 		buildingRepo: buildingRepo,
-		logger: logger,
 	}
 }
 
@@ -74,12 +71,13 @@ func (s *BuildingService) List(ctx context.Context, filter domain.BuildingFilter
 }
 
 func (s *BuildingService) Update(ctx context.Context, building *domain.Building) error {
+	if building == nil {
+		return ErrBuildingNotFound
+	}
+
 	existing, err := s.buildingRepo.GetByID(ctx, building.ID)
 	if err != nil {
 		return err
-	}
-	if building == nil {
-		return ErrBuildingNotFound
 	}
 
 	building.UpdatedAt = time.Now()
