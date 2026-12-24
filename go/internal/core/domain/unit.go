@@ -1,6 +1,9 @@
 package domain
 
-import "time"
+import (
+	"database/sql"
+	"time"
+)
 
 type UnitStatus string
 
@@ -22,7 +25,7 @@ func (s UnitStatus) IsValid() bool {
 
 type Unit struct {
 	ID             string     `db:"id" json:"id"`
-	TenantID       string     `db:"tenant_id" json:"tenant_id,omitempty"`
+	TenantID       sql.NullString     `db:"tenant_id" json:"tenant_id,omitempty"`
 	BuildingID     string     `db:"building_id" json:"building_id"`
 	UnitNumber     string     `db:"unit_number" json:"unit_number"`
 	Floor          *int       `db:"floor" json:"floor,omitempty"`

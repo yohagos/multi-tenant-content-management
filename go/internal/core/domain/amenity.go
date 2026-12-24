@@ -1,6 +1,9 @@
 package domain
 
-import "time"
+import (
+	"database/sql"
+	"time"
+)
 
 type AmenityCategory string
 
@@ -41,7 +44,7 @@ func (category AmenityCategory) IsValid() bool {
 
 type Amenity struct {
 	ID        string          `db:"id" json:"id"`
-	TenantID  *string         `db:"tenant_id" json:"tenant_id,omitempty"`
+	TenantID  sql.NullString  `db:"tenant_id" json:"tenant_id,omitempty"`
 	Code      string          `db:"code" json:"code"`
 	Name      string          `db:"name" json:"name"`
 	Category  AmenityCategory `db:"category" json:"category"`
@@ -52,7 +55,7 @@ type Amenity struct {
 
 type Media struct {
 	ID         string          `db:"id" json:"id"`
-	TenantID   string          `db:"tenant_id" json:"tenant_id"`
+	TenantID   sql.NullString  `db:"tenant_id" json:"tenant_id"`
 	EntityType MediaEntityType `db:"entity_type" json:"entity_type"`
 	EntityID   string          `db:"entity_id" json:"entity_id"`
 	FileName   string          `db:"file_name" json:"file_name"`
